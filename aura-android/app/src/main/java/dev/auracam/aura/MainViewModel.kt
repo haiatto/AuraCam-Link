@@ -3,6 +3,7 @@ package dev.auracam.aura
 import android.app.Application
 import android.net.Uri
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
@@ -58,6 +59,23 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var messageJob: Job? = null
 
     init {
+        if (Demo.enabled) startDemo() else startServer()
+    }
+
+    /** デモモード：サーバーは起動せず、サンプル画像を一覧に入れる */
+    private fun startDemo() {
+        viewModelScope.launch {
+            val app = getApplication<Application>()
+            _gallery.value = withContext(Dispatchers.Default) { Demo.galleryItems(app) }
+            _library.value = withContext(Dispatchers.Default) {
+                (0 until 24).map { LibraryThumb("demo-$it", Demo.libraryItem(it, big = false).asImageBitmap(), 1_765_700_000_000 - it * 3_600_000L) }
+            }
+            _imported.value = setOf("demo-1", "demo-4")
+            _libraryHasMore.value = true
+        }
+    }
+
+    private fun startServer() {
         server.start()
         refreshGallery()
         viewModelScope.launch { server.events.collect { onEvent(it) } }
@@ -148,6 +166,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val previewRequested = mutableSetOf<String>()
 
     fun requestPreview(id: String) {
+        if (Demo.enabled) {
+            if (id in _previews.value) return
+            val i = id.removePrefix("demo-").toIntOrNull() ?: return
+            viewModelScope.launch {
+                val bmp = withContext(Dispatchers.Default) { Demo.libraryItem(i, big = true).asImageBitmap() }
+                _previews.update { it + (id to bmp) }
+            }
+            return
+        }
         if (server.peer.value == null || id in _previews.value || !previewRequested.add(id)) return
         server.requestPreview(id, PREVIEW_SIDE)
     }
@@ -248,6 +275,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     private fun refreshGallery() {
+        if (Demo.enabled) return
         viewModelScope.launch {
             _gallery.value = withContext(Dispatchers.IO) { runCatching { store.list() }.getOrDefault(emptyList()) }
         }

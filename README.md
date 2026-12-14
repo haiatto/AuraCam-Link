@@ -13,17 +13,27 @@ iPhone・iPad アプリと Aura（Android XR）アプリの 2 つで構成され
 おすすめの順番：まず Aura に APK を入れて試し、そのうえで iPhone アプリをビルドするか決めてください。<br>
 Suggested flow: try the Aura APK first, then decide whether to build the iOS app.
 
-```
- ┌──────────── iPhone (SwiftUI) ─────────────┐          ┌────────── XREAL Aura (Android XR / Compose) ──────────┐
- │ カメラ撮影 / QR読み取り / 写真ライブラリ   │  同一LAN  │ HTTP + WebSocket サーバー (Ktor, :8765)               │
- │                                            │ ───────▶ │ QR 表示・ライブプレビュー・シャッター・ギャラリー       │
- │ ・ライブプレビュー (JPEG, ~12fps)  ── WS ──▶│          │                                                       │
- │ ・撮影した写真        ── HTTP POST ───────▶│          │ Pictures/AuraCam に保存                               │
- │ ・ライブラリのサムネイル ── HTTP POST ────▶│          │ 「iPhone の写真」タブに一覧表示 → タップで取り込み    │
- │ ◀── WS: shutter / offer / listLibrary ─────│          │                                                       │
- │ ◀── HTTP GET /api/outbox (Aura→iPhone) ────│          │ Aura の写真を選んで iPhone へ送信                      │
- └────────────────────────────────────────────┘          └───────────────────────────────────────────────────────┘
-```
+![しくみ：iPhone と Aura が同じネットワークの中で直接つながる](docs/images/architecture.png)
+
+## スクリーンショット / Screenshots
+
+画面の写真はすべてアプリが描いたサンプル画像です（デモモードで撮影）。<br>
+All photos in these screenshots are generated sample images (captured in demo mode).
+
+### Aura
+
+| カメラ映像と操作 / Live preview & controls | まとめて選んで送る / Select & send |
+|---|---|
+| ![Aura のメイン画面](docs/images/aura-main.png) | ![選択モード](docs/images/aura-select.png) |
+| **全画面で左右に切り替え / Full-screen viewer** | **iPhone の写真を取り込む / Import from iPhone** |
+| ![全画面表示](docs/images/aura-viewer.png) | ![iPhone の写真](docs/images/aura-iphone-photos.png) |
+
+### iPhone
+
+| カメラ / Camera | ペアリング / Pairing | 設定 / Settings |
+|---|---|---|
+| ![iPhone のカメラ画面](docs/images/iphone-camera.png) | ![ペアリング画面](docs/images/iphone-pairing.png) | ![設定画面](docs/images/iphone-settings.png) |
+
 
 ## できること（v0.1）
 
@@ -66,6 +76,7 @@ Aura の「登録済みの端末」から、端末ごとに解除・すべて解
 - Aura を USB（または Wi-Fi デバッグ）で接続して ▶ Run
 - 構成：AGP 9.5 / Kotlin 2.4 / Compose BOM 2026.12 / Ktor 3.6（サーバー）/ Coil 3 / ZXing
 - 普通の Android アプリなので、Android スマホやエミュレーターでも動作確認できます（Android 10 以上）
+- README のスクリーンショットはデモモードで撮っています（本物の写真・端末名・アドレスを出さない。debug ビルドのみ）。Aura は `Demo.kt`、iPhone は `Demo.swift`（シミュレーターで起動引数 `-demo`）の説明を参照
 - リリース版に署名するときは `aura-android/keystore.properties`（`storeFile` / `storePassword` / `keyAlias` / `keyPassword`、git には入れない）を置いて `./gradlew assembleRelease`。無ければ署名なしの APK になります
 - 自分でビルドした debug 版とリリース版は署名が違うので、入れ替えるときはアンインストールが必要です（Aura に保存した写真やペアリングの登録が消えます）
 

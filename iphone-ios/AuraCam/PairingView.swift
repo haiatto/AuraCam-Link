@@ -21,7 +21,7 @@ struct PairingView: View {
                         Text("A. Aura で「QR を読み取る」を押して、この QR を見る")
                             .font(.subheadline.weight(.semibold))
                             .multilineTextAlignment(.center)
-                        if let qr = Self.qrImage(connection.pairingQRString) {
+                        if let qr = Self.qrImage(Demo.enabled ? Demo.qrString : connection.pairingQRString) {
                             Image(uiImage: qr)
                                 .interpolation(.none)
                                 .resizable()
@@ -83,7 +83,7 @@ struct PairingView: View {
             }
         }
         .onAppear {
-            connection.beginPairing()
+            if !Demo.enabled { connection.beginPairing() }
             // 最大輝度だと Aura のカメラで白飛びするので、中くらいから始めてスライダーで調整する
             previousBrightness = UIScreen.main.brightness
             UIScreen.main.brightness = brightness
@@ -109,7 +109,7 @@ struct PairingView: View {
 
     private var status: some View {
         HStack(spacing: 8) {
-            switch connection.state {
+            switch Demo.enabled ? .waitingForAura : connection.state {
             case .connected:
                 Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
                 Text("接続しました")
@@ -118,7 +118,7 @@ struct PairingView: View {
                 Text("Aura が見つかりました。QR の読み取りを待っています…")
             case .failed:
                 ProgressView()
-                Text("Aura を探しています…（AuraCam を開いて同じネットワークにつないでください）")
+                Text("Aura を探しています…（AuraCam Link を開いて同じネットワークにつないでください）")
             default:
                 ProgressView()
                 Text("同じネットワーク上の Aura を探しています…")

@@ -122,6 +122,14 @@ final class CameraController: NSObject, ObservableObject {
 
     // MARK: - Lifecycle
 
+    /// デモモード（README のスクリーンショット用）：カメラを開かずに、使える体の見本を出す
+    func startDemo() {
+        authorized = true
+        isRunning = true
+        liveReady = true
+        capabilities = Demo.capabilities
+    }
+
     func start() {
         Task {
             let ok = await Self.requestAccess()

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="Hiragino Sans, 'Noto Sans JP', 'Helvetica Neue', Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#FF6B4A"/></marker></defs>
+<rect width="960" height="520" rx="20" fill="#FBF7F1"/>
+<text x="480.0" y="46" fill="#1E2440" font-size="20" font-weight="700" text-anchor="middle">同じ Wi-Fi / テザリングの中で直接つながる</text>
+<rect x="30" y="80" width="200" height="370" rx="22" fill="#1E2440"/>
+<text x="130.0" y="124" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">iPhone / iPad</text>
+<text x="130.0" y="150" fill="#FFB4A3" font-size="14" text-anchor="middle">AuraCam Link</text>
+<text x="130.0" y="210" fill="#C9CDE0" font-size="15" text-anchor="middle">カメラ</text>
+<text x="130.0" y="242" fill="#C9CDE0" font-size="15" text-anchor="middle">写真ライブラリ</text>
+<text x="130.0" y="274" fill="#C9CDE0" font-size="15" text-anchor="middle">QR を表示</text>
+<rect x="730" y="80" width="200" height="370" rx="22" fill="#1E2440"/>
+<text x="830.0" y="124" fill="#fff" font-size="22" font-weight="700" text-anchor="middle">XREAL Aura</text>
+<text x="830.0" y="150" fill="#FFB4A3" font-size="14" text-anchor="middle">AuraCam Link</text>
+<text x="830.0" y="210" fill="#C9CDE0" font-size="15" text-anchor="middle">サーバー（:8765）</text>
+<text x="830.0" y="242" fill="#C9CDE0" font-size="15" text-anchor="middle">プレビュー表示</text>
+<text x="830.0" y="274" fill="#C9CDE0" font-size="15" text-anchor="middle">写真の保存・一覧</text>
+<text x="830.0" y="306" fill="#C9CDE0" font-size="15" text-anchor="middle">QR を読み取る</text>
+<line x1="242" y1="138" x2="718" y2="138" stroke="#FF6B4A" stroke-width="3" marker-end="url(#a)" stroke-dasharray="2 9" stroke-linecap="round"/>
+<text x="480.0" y="128" fill="#1E2440" font-size="15" font-weight="600" text-anchor="middle">ペアリング（iPhone の QR を Aura で読む / 6 桁コード）</text>
+<text x="480.0" y="158" fill="#7A7F95" font-size="12" text-anchor="middle">Pairing · QR</text>
+<line x1="242" y1="194" x2="718" y2="194" stroke="#FF6B4A" stroke-width="3" marker-end="url(#a)"/>
+<text x="480.0" y="184" fill="#1E2440" font-size="15" font-weight="600" text-anchor="middle">カメラ映像（H.264・30fps）</text>
+<text x="480.0" y="214" fill="#7A7F95" font-size="12" text-anchor="middle">Live preview · WebSocket</text>
+<line x1="718" y1="250" x2="242" y2="250" stroke="#FF6B4A" stroke-width="3" marker-end="url(#a)"/>
+<text x="480.0" y="240" fill="#1E2440" font-size="15" font-weight="600" text-anchor="middle">シャッター・ズーム・露出・ピント</text>
+<text x="480.0" y="270" fill="#7A7F95" font-size="12" text-anchor="middle">Remote shutter &amp; camera controls · WebSocket</text>
+<line x1="242" y1="306" x2="718" y2="306" stroke="#FF6B4A" stroke-width="3" marker-end="url(#a)"/>
+<text x="480.0" y="296" fill="#1E2440" font-size="15" font-weight="600" text-anchor="middle">撮った写真・選んだ写真を Aura へ</text>
+<text x="480.0" y="326" fill="#7A7F95" font-size="12" text-anchor="middle">Photos to Aura · HTTP</text>
+<line x1="718" y1="362" x2="242" y2="362" stroke="#FF6B4A" stroke-width="3" marker-end="url(#a)"/>
+<text x="480.0" y="352" fill="#1E2440" font-size="15" font-weight="600" text-anchor="middle">Aura の写真を iPhone へ</text>
+<text x="480.0" y="382" fill="#7A7F95" font-size="12" text-anchor="middle">Photos to iPhone · HTTP</text>
+<line x1="718" y1="418" x2="242" y2="418" stroke="#FF6B4A" stroke-width="3" marker-end="url(#a)"/>
+<text x="480.0" y="408" fill="#1E2440" font-size="15" font-weight="600" text-anchor="middle">Aura の画面を iPhone に映す（H.264）</text>
+<text x="480.0" y="438" fill="#7A7F95" font-size="12" text-anchor="middle">Screen cast · WebSocket</text>
+<text x="480.0" y="490" fill="#7A7F95" font-size="13" text-anchor="middle">登録した端末だけを認証キーで受け付ける（最大 10 台） / Only paired devices are accepted, each with its own key</text>
+</svg>

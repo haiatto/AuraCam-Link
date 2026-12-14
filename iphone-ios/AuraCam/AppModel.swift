@@ -82,6 +82,12 @@ final class AppModel: ObservableObject {
     // MARK: - Scene
 
     func onBecameActive() {
+        if Demo.enabled {
+            // デモモード：カメラもネットワークも使わない
+            camera.startDemo()
+            lastThumbnail = Demo.thumbnail
+            return
+        }
         camera.start()
         if connection.isPaired, !connection.isConnected, !connection.isBusy {
             connection.connect()

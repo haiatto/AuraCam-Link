@@ -38,7 +38,7 @@ enum AuraError: LocalizedError {
         switch self {
         case .notConnected: return "Aura に接続されていません"
         case .http(let code): return "Aura からエラーが返りました (\(code))"
-        case .unreachable: return "Aura が見つかりません。同じネットワークで AuraCam を開いているか確認してください"
+        case .unreachable: return "Aura が見つかりません。同じネットワークで AuraCam Link を開いているか確認してください"
         case .wrongCode: return "コードが違います。Aura に表示されている 6 桁を入力してください"
         }
     }

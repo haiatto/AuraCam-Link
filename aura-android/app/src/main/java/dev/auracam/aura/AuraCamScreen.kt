@@ -65,6 +65,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
@@ -75,9 +76,15 @@ internal val Accent = Color(0xFF7CC4FF)
 
 @Composable
 fun AuraCamScreen(vm: MainViewModel) {
-    val peer by vm.server.peer.collectAsState()
-    val devices by vm.server.devices.collectAsState()
+    val realPeer by vm.server.peer.collectAsState()
+    val realDevices by vm.server.devices.collectAsState()
+    // デモモード（README のスクリーンショット用）では、つながっている体の見本を出す
+    val demo = Demo.enabled
+    val demoScene by Demo.scene.collectAsState()
+    val peer = if (demo) Demo.peer else realPeer
+    val devices = if (demo) Demo.devices else realDevices
     var showDevices by remember { mutableStateOf(false) }
+    LaunchedEffect(demoScene) { if (demo) showDevices = demoScene == "devices" }
     if (showDevices) {
         PairedDevicesDialog(
             devices = devices,
@@ -87,16 +94,21 @@ fun AuraCamScreen(vm: MainViewModel) {
             onDismiss = { showDevices = false },
         )
     }
-    val preview by vm.server.preview.collectAsState()
-    val previewEnabled by vm.server.previewEnabled.collectAsState()
+    val realPreview by vm.server.preview.collectAsState()
+    val preview = if (demo) remember { Demo.preview.asImageBitmap() } else realPreview
+    val realPreviewEnabled by vm.server.previewEnabled.collectAsState()
+    val previewEnabled = demo || realPreviewEnabled
     val pin by vm.server.pin.collectAsState()
     val running by vm.server.running.collectAsState()
     val port by vm.server.port.collectAsState()
     val hosts by vm.hosts.collectAsState()
-    val message by vm.message.collectAsState()
+    val realMessage by vm.message.collectAsState()
+    val message = if (demo) null else realMessage
     val flash by vm.flash.collectAsState()
-    val cameraState by vm.server.camera.collectAsState()
-    val videoConfig by vm.server.videoConfig.collectAsState()
+    val realCameraState by vm.server.camera.collectAsState()
+    val cameraState = if (demo) Demo.camera else realCameraState
+    val realVideoConfig by vm.server.videoConfig.collectAsState()
+    val videoConfig = if (demo) null else realVideoConfig
     val videoRotation by vm.server.videoRotation.collectAsState()
     val showStats by vm.showStats.collectAsState()
     val statsText by vm.server.previewStatsText.collectAsState()
@@ -169,7 +181,7 @@ fun AuraCamScreen(vm: MainViewModel) {
                                     },
                                 )
                                 Text(
-                                    "iPhone の AuraCam に表示した QR を見てください",
+                                    "iPhone の AuraCam Link に表示した QR を見てください",
                                     color = Color.White,
                                     modifier = Modifier.align(Alignment.TopCenter).padding(16.dp)
                                         .background(Color.Black.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
@@ -454,6 +466,7 @@ private fun PairedDevicesDialog(
         onDismissRequest = onDismiss,
         title = { Text("登録済みの端末") },
         text = {
+            Demo.TrackDialogWindow()
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (devices.isEmpty()) Text("まだ登録された端末はありません", color = Color.Gray)
                 devices.sortedByDescending { it.lastSeenAt }.forEach { d ->

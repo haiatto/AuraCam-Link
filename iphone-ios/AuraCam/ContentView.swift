@@ -44,7 +44,13 @@ struct ContentView: View {
             }
         }
         .preferredColorScheme(.dark)
-        .onAppear { model.onBecameActive() }
+        .onAppear {
+            model.onBecameActive()
+            if Demo.enabled {
+                if Demo.scene == "settings" { showSettings = true }
+                if Demo.scene == "pairing" { model.showPairing = true }
+            }
+        }
         .onChange(of: model.flash) { _, _ in
             // 純正カメラのように一瞬黒く閉じてから戻る
             withAnimation(.easeIn(duration: 0.06)) { flashOpacity = 1 }
@@ -93,7 +99,10 @@ struct ContentView: View {
     /// カメラのプレビュー。aspect は 幅/高さ（縦持ち 3:4、iPad 横持ち 4:3）
     private func preview(aspect: CGFloat) -> some View {
         ZStack {
-            if camera.authorized {
+            if Demo.enabled {
+                Image(uiImage: Demo.preview).resizable().scaledToFill()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
+            } else if camera.authorized {
                 CameraPreviewView(session: camera.session, onTap: { devicePoint, viewPoint in
                     camera.focus(atDevicePoint: devicePoint)
                     showFocusMark(at: viewPoint)
@@ -239,6 +248,7 @@ struct ContentView: View {
     }
 
     private var statusColor: Color {
+        if Demo.enabled { return .green }
         switch connection.state {
         case .connected: return .green
         case .searching, .waitingForAura: return .yellow
@@ -249,6 +259,7 @@ struct ContentView: View {
     }
 
     private var statusText: String {
+        if Demo.enabled { return "\(Demo.auraName) に接続中" }
         switch connection.state {
         case .connected: return "\(connection.credentials.auraName ?? "Aura") に接続中"
         case .searching: return "Aura を探しています…"
@@ -354,7 +365,11 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 Section("接続") {
-                    if connection.isPaired {
+                    if Demo.enabled {
+                        LabeledContent("Aura", value: Demo.auraName)
+                        LabeledContent("アドレス", value: "\(Demo.host):8765")
+                        LabeledContent("状態", value: "接続中")
+                    } else if connection.isPaired {
                         LabeledContent("Aura", value: connection.credentials.auraName ?? "Aura")
                         LabeledContent("アドレス", value: "\(connection.activeHost ?? connection.credentials.lastHost ?? "-"):\(connection.credentials.port)")
                         LabeledContent("状態", value: stateText)

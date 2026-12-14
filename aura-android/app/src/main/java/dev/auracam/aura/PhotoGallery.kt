@@ -72,6 +72,8 @@ private val Danger = Color(0xFFFF6B6B)
 internal fun PhotoPanel(vm: MainViewModel, connected: Boolean, modifier: Modifier) {
     var tab by remember { mutableIntStateOf(0) }
     val gallery by vm.gallery.collectAsState()
+    val demoScene by Demo.scene.collectAsState()
+    LaunchedEffect(demoScene) { if (Demo.enabled) tab = if (demoScene.startsWith("iphone")) 1 else 0 }
     Column(modifier.fillMaxHeight()) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             FilterChip(selected = tab == 0, onClick = { tab = 0 }, label = { Text("Aura の写真 (${gallery.size})", fontSize = 15.sp) },
@@ -94,6 +96,14 @@ private fun AuraGallery(vm: MainViewModel, connected: Boolean) {
     var selected by remember { mutableStateOf(emptySet<Uri>()) }
     var viewerAt by remember { mutableStateOf<Int?>(null) }
     var confirmDelete by remember { mutableStateOf<List<Uri>?>(null) }
+
+    val demoScene by Demo.scene.collectAsState()
+    LaunchedEffect(demoScene, gallery.size) {
+        if (!Demo.enabled || gallery.isEmpty()) return@LaunchedEffect
+        selecting = demoScene == "select"
+        selected = if (selecting) gallery.take(3).map { it.uri }.toSet() else emptySet()
+        viewerAt = if (demoScene == "viewer") 1 else null
+    }
 
     // 一覧が変わったら（削除など）、もう無い写真は選択から外す
     LaunchedEffect(gallery) {
@@ -212,6 +222,11 @@ private fun IphoneGallery(vm: MainViewModel, connected: Boolean) {
     var viewerAt by remember { mutableStateOf<Int?>(null) }
 
     fun selectable(id: String) = id !in imported && id !in importing
+
+    val demoScene by Demo.scene.collectAsState()
+    LaunchedEffect(demoScene, library.size) {
+        if (Demo.enabled && library.isNotEmpty()) viewerAt = if (demoScene == "iphoneViewer") 2 else null
+    }
 
     GalleryToolbar(
         selecting = selecting,
@@ -412,6 +427,7 @@ private fun <T> PhotoViewer(
     LaunchedEffect(current, count) { onPage(current) }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Demo.TrackDialogWindow()
         Box(Modifier.fillMaxSize().background(Color.Black)) {
             HorizontalPager(state = pager, key = { it }, beyondViewportPageCount = 1, modifier = Modifier.fillMaxSize()) { i ->
                 items.getOrNull(i)?.let { page(it) }
