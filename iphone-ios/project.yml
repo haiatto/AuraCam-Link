@@ -1,0 +1,50 @@
+# XcodeGen 設定。`brew install xcodegen && xcodegen` で AuraCam.xcodeproj を生成します。
+name: AuraCam
+options:
+  bundleIdPrefix: dev.auracam
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  AuraCam:
+    type: application
+    platform: iOS
+    sources:
+      - AuraCam
+    # Team ID とバンドル ID は Config/Local.xcconfig で指定する（Config/Signing.xcconfig を参照）
+    configFiles:
+      Debug: Config/Signing.xcconfig
+      Release: Config/Signing.xcconfig
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(AURACAM_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1,2"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+    info:
+      path: AuraCam/Info.plist
+      properties:
+        CFBundleDisplayName: AuraCam Link
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        # iPad は全方向（プレビューは RotationCoordinator で向きに追従）
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UIApplicationSupportsIndirectInputEvents: true
+        NSCameraUsageDescription: 写真の撮影と、Aura へのライブプレビューに使います。
+        NSPhotoLibraryUsageDescription: iPhone の写真を Aura に送ったり、Aura から届いた写真を保存するために使います。
+        NSPhotoLibraryAddUsageDescription: 撮影した写真や Aura から届いた写真を写真ライブラリに保存します。
+        NSLocalNetworkUsageDescription: 同じネットワーク上の XREAL Aura と通信するために使います。
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+          NSAllowsArbitraryLoads: true
+        NSBonjourServices:
+          - _auracam._tcp

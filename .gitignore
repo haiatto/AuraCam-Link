@@ -1,0 +1,24 @@
+# macOS
+.DS_Store
+
+# Android / Gradle
+aura-android/.gradle/
+aura-android/.kotlin/
+aura-android/.idea/
+aura-android/build/
+aura-android/app/build/
+aura-android/local.properties
+*.iml
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# iOS / Xcode（AuraCam.xcodeproj は project.yml から xcodegen で作る）
+iphone-ios/build/
+iphone-ios/AuraCam.xcodeproj/
+iphone-ios/Config/Local.xcconfig
+xcuserdata/
+DerivedData/
+*.ipa
+*.mobileprovision

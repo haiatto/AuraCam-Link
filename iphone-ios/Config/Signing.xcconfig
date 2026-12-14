@@ -1,0 +1,6 @@
+// 署名の設定。自分の環境に合わせるには、同じフォルダに Local.xcconfig を作って上書きする
+// （Local.xcconfig.example をコピー。Local.xcconfig は git に入れない）
+DEVELOPMENT_TEAM =
+AURACAM_BUNDLE_ID = dev.auracam.iphone
+
+#include? "Local.xcconfig"

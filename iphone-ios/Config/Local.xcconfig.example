@@ -1,0 +1,5 @@
+// Local.xcconfig にコピーして使う（git には入れない）
+// Apple Developer の Team ID（Xcode › Settings › Accounts で確認できる 10 文字の ID）
+DEVELOPMENT_TEAM = ABCDE12345
+// 他の人と被らないバンドル ID
+AURACAM_BUNDLE_ID = com.yourname.auracamlink
