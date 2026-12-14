@@ -3,6 +3,9 @@
 iPhone で撮った写真がその場で XREAL Aura に入り、Aura からシャッターも押せるアプリです。
 iPhone・iPad アプリと Aura（Android XR）アプリの 2 つで構成されています（どちらも名前は「AuraCam Link」）。
 
+> **カメラ側は今のところ iPhone / iPad だけです。Android スマホのカメラ用アプリはまだ用意していません。**<br>
+> The camera side is iPhone / iPad only for now. There is no app for Android phones yet.
+
 ## 必要なもの / Requirements
 
 | | 日本語 | English |
