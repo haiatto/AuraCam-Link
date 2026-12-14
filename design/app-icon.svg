@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- AuraCam Link のアイコン（C1：クリーム地・スマホとサングラス） -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FBF7F1"/>
+      <stop offset="1" stop-color="#EDE5DA"/>
+    </linearGradient>
+    <linearGradient id="tint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05060C"/>
+      <stop offset="1" stop-color="#2A2D3C"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect x="190" y="420" width="250" height="440" rx="54" fill="#1E2440"/>
+  <circle cx="315" cy="640" r="74" fill="#FF6B4A"/>
+  <circle cx="315" cy="640" r="37" fill="#1E2440"/>
+  <path d="M440 420 Q480 300 590 300" fill="none" stroke="#FF6B4A" stroke-width="24" stroke-linecap="round" stroke-dasharray="2 46"/>
+  <path d="M485.5,250.0 L690.1,250.0 L685.1,321.3 Q678.9,381.4 616.9,385.2 L550.6,385.2 Q491.7,381.4 486.7,321.3 Z" fill="url(#tint)" stroke="#1E2440" stroke-width="14.9" stroke-linejoin="round"/>
+  <path d="M914.5,250.0 L709.9,250.0 L714.9,321.3 Q721.1,381.4 783.1,385.2 L849.4,385.2 Q908.3,381.4 913.3,321.3 Z" fill="url(#tint)" stroke="#1E2440" stroke-width="14.9" stroke-linejoin="round"/>
+  <rect x="470.6" y="233.9" width="458.8" height="32.2" rx="16.1" fill="#1E2440"/>
+  <path d="M519.6 299.6 l27.9 -22.3 M519.6 343.0 l58.9 -49.6" stroke="#FFFFFF" stroke-width="9.9" stroke-linecap="round" opacity="0.35" fill="none"/>
+</svg>

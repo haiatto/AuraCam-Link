@@ -22,6 +22,8 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(AURACAM_BUNDLE_ID)
         TARGETED_DEVICE_FAMILY: "1,2"
+        # アイコンは AuraCam/Assets.xcassets/AppIcon（元データは design/app-icon.svg）
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
     info:
