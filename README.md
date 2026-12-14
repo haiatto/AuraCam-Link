@@ -3,6 +3,16 @@
 iPhone で撮った写真がその場で XREAL Aura に入り、Aura からシャッターも押せるアプリです。
 iPhone・iPad アプリと Aura（Android XR）アプリの 2 つで構成されています（どちらも名前は「AuraCam Link」）。
 
+## 必要なもの / Requirements
+
+| | 日本語 | English |
+|---|---|---|
+| **Aura 側** | [Releases](https://github.com/haiatto/AuraCam-Link/releases) の `AuraCam-Link-v0.1.0.apk` を入れるだけ（`adb install` など）。ビルド不要 | Install `AuraCam-Link-v0.1.0.apk` from [Releases](https://github.com/haiatto/AuraCam-Link/releases) (`adb install`, etc.). No build needed |
+| **iPhone / iPad 側** | ビルド済みのアプリはありません。Mac の Xcode と自分の Apple ID でソースからビルドして入れます。無料の Apple ID だと 7 日ごとに入れ直し、有料の Apple Developer 登録なら 1 年もちます | No prebuilt app. Build from source on a Mac with Xcode and your own Apple ID. A free Apple ID needs reinstalling every 7 days; a paid Apple Developer membership lasts 1 year |
+
+おすすめの順番：まず Aura に APK を入れて試し、そのうえで iPhone アプリをビルドするか決めてください。<br>
+Suggested flow: try the Aura APK first, then decide whether to build the iOS app.
+
 ```
  ┌──────────── iPhone (SwiftUI) ─────────────┐          ┌────────── XREAL Aura (Android XR / Compose) ──────────┐
  │ カメラ撮影 / QR読み取り / 写真ライブラリ   │  同一LAN  │ HTTP + WebSocket サーバー (Ktor, :8765)               │
